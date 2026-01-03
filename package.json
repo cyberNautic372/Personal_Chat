@@ -1,0 +1,21 @@
+{
+  "name": "chat-app",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs",
+    "worker": "node worker.cjs"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "amqplib": "^0.10.3",
+    "bcrypt": "^5.1.0",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "memcached": "^2.2.2",
+    "pg": "^8.11.5",
+    "socket.io": "^4.7.5",
+    "uuid": "^9.0.1"
+  }
+}

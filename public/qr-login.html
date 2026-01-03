@@ -1,0 +1,10 @@
+<!doctype html>
+<html>
+<body>
+<script>
+const t=new URLSearchParams(location.search).get('token')
+localStorage.setItem('token',t)
+location.href='/'
+</script>
+</body>
+</html>

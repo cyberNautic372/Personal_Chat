@@ -1,0 +1,35 @@
+services:
+  chat-api:
+    build: .
+    container_name: chat-api
+    ports:
+      - "3000:3000"
+    command: ["node","server.cjs"]
+    depends_on:
+      - db
+      - rabbitmq
+      - memcached
+
+  chat-worker:
+    build: .
+    container_name: chat-worker
+    command: ["node","worker.cjs"]
+    depends_on:
+      - db
+      - rabbitmq
+
+  db:
+    image: postgres:16
+    container_name: chat-db
+    environment:
+      POSTGRES_USER: chat
+      POSTGRES_PASSWORD: chat
+      POSTGRES_DB: chat
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: chat-rabbitmq
+
+  memcached:
+    image: memcached:alpine
+    container_name: chat-memcached
